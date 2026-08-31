@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gaby Beauty Artis — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">G</div>
+        <div>
+          <strong>Gaby Beauty Artis</strong>
+          <span>Panel de gestión</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="icon">⌂</span> Dashboard
+        </button>
+        <button class="nav-item" data-view="clientas">
+          <span class="icon">♡</span> Clientas
+        </button>
+        <button class="nav-item" data-view="citas">
+          <span class="icon">◷</span> Citas
+        </button>
+        <button class="nav-item" data-view="servicios">
+          <span class="icon">✦</span> Servicios y precios
+        </button>
+        <button class="nav-item" data-view="pagos">
+          <span class="icon">$</span> Pagos e ingresos
+        </button>
+        <button class="nav-item" data-view="inventario">
+          <span class="icon">□</span> Inventario
+        </button>
+        <button class="nav-item" data-view="reportes">
+          <span class="icon">↗</span> Reportes
+        </button>
+        <button class="nav-item" data-view="ia">
+          <span class="icon">✧</span> IA y análisis
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mini-profile">
+          <div class="avatar">GB</div>
+          <div>
+            <strong>Administración</strong>
+            <span>Gaby Beauty Artis</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <div class="topbar-title">
+          <p class="eyebrow">Vista general</p>
+          <h1 id="viewTitle">Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="ghost-btn">Exportar</button>
+          <button class="primary-btn" id="quickAction">+ Registrar cita</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="view active" id="dashboard">
+          <div class="welcome-card">
+            <div>
+              <p class="eyebrow">Hoy · Martes</p>
+              <h2>Todo tu negocio, en un solo lugar.</h2>
+              <p>
+                Consulta rápidamente citas, clientas, ingresos e inventario.
+                Los módulos son preliminares y pueden ajustarse después del relevamiento.
+              </p>
+            </div>
+            <div class="welcome-badge">
+              <span>12</span>
+              <small>citas esta semana</small>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-top"><span>Citas de hoy</span><span class="dot pink"></span></div>
+              <strong>5</strong>
+              <small>3 confirmadas · 2 pendientes</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Clientas activas</span><span class="dot lilac"></span></div>
+              <strong>128</strong>
+              <small>+8 este mes</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Ingresos del mes</span><span class="dot green"></span></div>
+              <strong>Bs 4.850</strong>
+              <small>Información de ejemplo</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Stock bajo</span><span class="dot amber"></span></div>
+              <strong>4</strong>
+              <small>productos requieren atención</small>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel appointments-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Agenda</p>
+                  <h3>Próximas citas</h3>
+                </div>
+                <button class="text-btn" data-goto="citas">Ver todas</button>
+              </div>
+
+              <div class="appointment-list">
+                <div class="appointment">
+                  <div class="time">09:00</div>
+                  <div class="appointment-main">
+                    <strong>María Fernanda</strong>
+                    <span>Manicure + esmaltado</span>
+                  </div>
+                  <span class="status confirmed">Confirmada</span>
+                </div>
+                <div class="appointment">
+                  <div class="time">11:30</div>
+                  <div class="appointment-main">
+                    <strong>Alejandra R.</strong>
+                    <span>Limpieza facial</span>
+                  </div>
+                  <span class="status pending">Pendiente</span>
+                </div>
+                <div class="appointment">
+                  <div class="time">15:00</div>
+                  <div class="appointment-main">
+                    <strong>Carla Méndez</strong>
+                    <span>Pedicure spa</span>
+                  </div>
+                  <span class="status confirmed">Confirmada</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel inventory-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Inventario</p>
+                  <h3>Alertas de stock</h3>
+                </div>
+                <button class="text-btn" data-goto="inventario">Ver inventario</button>
+              </div>
+
+              <div class="stock-list">
+                <div class="stock-row">
+                  <div><strong>Algodón</strong><span>Insumos</span></div>
+                  <span class="stock-pill danger">2 unidades</span>
+                </div>
+                <div class="stock-row">
+                  <div><strong>Guantes descartables</strong><span>Materiales</span></div>
+                  <span class="stock-pill warning">8 pares</span>
+                </div>
+                <div class="stock-row">
+                  <div><strong>Removedor</strong><span>Productos</span></div>
+                  <span class="stock-pill warning">1 botella</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel chart-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Ingresos</p>
+                  <h3>Resumen mensual</h3>
+                </div>
+                <span class="tag">Datos demo</span>
+              </div>
+              <div class="bar-chart" id="barChart"></div>
+              <div class="chart-labels">
+                <span>Mar</span><span>Abr</span><span>May</span><span>Jun</span><span>Jul</span><span>Ago</span>
+              </div>
+            </article>
+
+            <article class="panel quick-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Accesos rápidos</p>
+                  <h3>Operaciones frecuentes</h3>
+                </div>
+              </div>
+              <div class="quick-actions">
+                <button data-goto="clientas">+ Nueva clienta</button>
+                <button data-goto="citas">+ Registrar cita</button>
+                <button data-goto="pagos">+ Registrar pago</button>
+                <button data-goto="inventario">+ Movimiento de stock</button>
+              </div>
+            </article>
+
+            <article class="panel ai-summary-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Inteligencia artificial</p>
+                  <h3>Resumen inteligente</h3>
+                </div>
+                <span class="tag ai-tag">IA · Demo</span>
+              </div>
+              <div class="ai-insight">
+                <span class="ai-spark">✦</span>
+                <p><strong>Este mes:</strong> los ingresos subieron 12%, Manicure fue el servicio más solicitado y 3 insumos podrían agotarse durante la próxima semana.</p>
+              </div>
+              <button class="text-btn" data-goto="ia">Ver análisis con IA</button>
+            </article>
+          </div>
+        </div>
+
+        <div class="view" id="clientas">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Módulo</p>
+              <h2>Clientas</h2>
+              <p>Registro y consulta de información básica de las clientas.</p>
+            </div>
+            <button class="primary-btn">+ Nueva clienta</button>
+          </div>
+
+          <div class="panel table-panel">
+            <div class="toolbar">
+              <input type="search" placeholder="Buscar por nombre o teléfono..." />
+              <button class="ghost-btn">Filtrar</button>
+            </div>
+            <table>
+              <thead><tr><th>Clienta</th><th>Teléfono</th><th>Última visita</th><th>Total visitas</th><th></th></tr></thead>
+              <tbody>
+                <tr><td><strong>María Fernanda</strong></td><td>700 12345</td><td>20 ago 2026</td><td>8</td><td>•••</td></tr>
+                <tr><td><strong>Alejandra R.</strong></td><td>721 88991</td><td>18 ago 2026</td><td>4</td><td>•••</td></tr>
+                <tr><td><strong>Carla Méndez</strong></td><td>756 22440</td><td>12 ago 2026</td><td>11</td><td>•••</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="view" id="citas">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Módulo</p>
+              <h2>Registro de citas</h2>
+              <p>Las citas se registran manualmente después de coordinarlas con la clienta.</p>
+            </div>
+            <button class="primary-btn" id="openModal">+ Registrar cita</button>
+          </div>
+
+          <div class="panel calendar-panel">
+            <div class="calendar-header">
+              <button class="ghost-btn">‹</button>
+              <strong>Agosto 2026</strong>
+              <button class="ghost-btn">›</button>
+            </div>
+            <div class="calendar">
+              <span class="dow">Lun</span><span class="dow">Mar</span><span class="dow">Mié</span><span class="dow">Jue</span><span class="dow">Vie</span><span class="dow">Sáb</span><span class="dow">Dom</span>
+              <button class="day muted">27</button><button class="day muted">28</button><button class="day muted">29</button><button class="day muted">30</button><button class="day muted">31</button><button class="day">1</button><button class="day">2</button>
+              <button class="day">3</button><button class="day">4</button><button class="day">5</button><button class="day">6</button><button class="day">7</button><button class="day">8</button><button class="day">9</button>
+              <button class="day">10</button><button class="day">11</button><button class="day">12</button><button class="day">13</button><button class="day">14</button><button class="day">15</button><button class="day">16</button>
+              <button class="day">17</button><button class="day">18</button><button class="day">19</button><button class="day">20</button><button class="day">21</button><button class="day">22</button><button class="day">23</button>
+              <button class="day">24</button><button class="day active-day">25<span>5 citas</span></button><button class="day">26</button><button class="day">27</button><button class="day">28</button><button class="day">29</button><button class="day">30</button>
+              <button class="day">31</button><button class="day muted">1</button><button class="day muted">2</button><button class="day muted">3</button><button class="day muted">4</button><button class="day muted">5</button><button class="day muted">6</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="view" id="servicios">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Módulo</p>
+              <h2>Servicios y precios</h2>
+              <p>Catálogo preliminar de servicios ofrecidos por el negocio.</p>
+            </div>
+            <button class="primary-btn">+ Nuevo servicio</button>
+          </div>
+          <div class="service-grid">
+            <article class="service-card"><span>Manos</span><h3>Manicure</h3><p>Precio referencial</p><strong>Bs 80</strong></article>
+            <article class="service-card"><span>Rostro</span><h3>Limpieza facial</h3><p>Precio referencial</p><strong>Bs 150</strong></article>
+            <article class="service-card"><span>Pies</span><h3>Pedicure spa</h3><p>Precio referencial</p><strong>Bs 100</strong></article>
+            <article class="service-card"><span>Belleza</span><h3>Diseño de cejas</h3><p>Precio referencial</p><strong>Bs 60</strong></article>
+          </div>
+        </div>
+
+        <div class="view" id="pagos">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Módulo</p>
+              <h2>Pagos e ingresos</h2>
+              <p>Registro básico de pagos asociados a servicios realizados.</p>
+            </div>
+            <button class="primary-btn">+ Registrar pago</button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span>Ingresos hoy</span></div><strong>Bs 520</strong><small>Ejemplo visual</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Ingresos semana</span></div><strong>Bs 1.980</strong><small>Ejemplo visual</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Ingresos mes</span></div><strong>Bs 4.850</strong><small>Ejemplo visual</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Pagos registrados</span></div><strong>43</strong><small>Este mes</small></article>
+          </div>
+        </div>
+
+        <div class="view" id="inventario">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Módulo</p>
+              <h2>Inventario general</h2>
+              <p>Productos, insumos, materiales y herramientas del negocio.</p>
+            </div>
+            <button class="primary-btn">+ Nuevo ítem</button>
+          </div>
+
+          <div class="panel table-panel">
+            <table>
+              <thead><tr><th>Ítem</th><th>Categoría</th><th>Stock</th><th>Mínimo</th><th>Estado</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Algodón</strong></td><td>Insumos</td><td>2</td><td>5</td><td><span class="status cancelled">Bajo</span></td></tr>
+                <tr><td><strong>Guantes descartables</strong></td><td>Materiales</td><td>8</td><td>10</td><td><span class="status pending">Atención</span></td></tr>
+                <tr><td><strong>Lámpara UV</strong></td><td>Herramientas</td><td>3</td><td>1</td><td><span class="status confirmed">Correcto</span></td></tr>
+                <tr><td><strong>Removedor</strong></td><td>Productos</td><td>1</td><td>3</td><td><span class="status cancelled">Bajo</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="view" id="reportes">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Módulo</p>
+              <h2>Reportes</h2>
+              <p>Indicadores simples para apoyar decisiones del negocio.</p>
+            </div>
+            <button class="ghost-btn">Exportar PDF</button>
+          </div>
+
+          <div class="report-grid">
+            <article class="panel metric-panel"><span>Citas realizadas</span><strong>38</strong><small>Este mes</small></article>
+            <article class="panel metric-panel"><span>Servicio más solicitado</span><strong>Manicure</strong><small>14 servicios</small></article>
+            <article class="panel metric-panel"><span>Clienta más frecuente</span><strong>Carla M.</strong><small>4 visitas</small></article>
+            <article class="panel metric-panel"><span>Ítems con stock bajo</span><strong>4</strong><small>Requieren reposición</small></article>
+          </div>
+
+          <article class="panel smart-report-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Reporte inteligente · IA</p>
+                <h3>Conclusiones del mes</h3>
+              </div>
+              <span class="tag ai-tag">Generado automáticamente</span>
+            </div>
+            <div class="smart-report-grid">
+              <div class="smart-point"><span>↗</span><div><strong>Ingresos en crecimiento</strong><p>El mes registra un crecimiento estimado del 12% frente al período anterior.</p></div></div>
+              <div class="smart-point"><span>★</span><div><strong>Servicio destacado</strong><p>Manicure concentra la mayor cantidad de atenciones y mantiene una demanda constante.</p></div></div>
+              <div class="smart-point"><span>!</span><div><strong>Atención recomendada</strong><p>Conviene reponer algodón, removedor y guantes antes de la próxima semana.</p></div></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="view" id="ia">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Funcionalidad opcional</p>
+              <h2>IA y análisis</h2>
+              <p>Herramientas inteligentes para interpretar datos y apoyar decisiones del negocio.</p>
+            </div>
+            <span class="tag ai-tag">Propuesta para el proyecto</span>
+          </div>
+
+          <div class="ai-feature-grid">
+            <article class="panel ai-feature-card">
+              <div class="ai-feature-icon">↗</div>
+              <p class="eyebrow">Reportes inteligentes</p>
+              <h3>De números a conclusiones</h3>
+              <p>La IA analiza citas, ingresos, servicios y clientas para resumir qué está pasando en el negocio y qué merece atención.</p>
+              <div class="ai-example">
+                <strong>Ejemplo</strong>
+                <span>“Los ingresos aumentaron 12% y los viernes concentran la mayor cantidad de citas.”</span>
+              </div>
+            </article>
+
+            <article class="panel ai-feature-card">
+              <div class="ai-feature-icon">□</div>
+              <p class="eyebrow">Predicción de inventario</p>
+              <h3>Anticiparse al faltante</h3>
+              <p>Según el consumo registrado, el sistema estima qué productos o insumos podrían agotarse próximamente.</p>
+              <div class="prediction-list">
+                <div><strong>Algodón</strong><span class="prediction danger">≈ 3 días</span></div>
+                <div><strong>Removedor</strong><span class="prediction warning">≈ 5 días</span></div>
+                <div><strong>Guantes descartables</strong><span class="prediction warning">≈ 7 días</span></div>
+              </div>
+            </article>
+
+            <article class="panel ai-feature-card assistant-card">
+              <div class="ai-feature-icon">✦</div>
+              <p class="eyebrow">Asistente interno</p>
+              <h3>Preguntarle al sistema</h3>
+              <p>Permite consultar información del negocio con preguntas simples, sin tener que buscar módulo por módulo.</p>
+              <div class="assistant-box">
+                <div class="assistant-messages" id="assistantMessages">
+                  <div class="assistant-message bot">Hola. Podés preguntarme por ingresos, citas, servicios o inventario.</div>
+                </div>
+                <div class="assistant-suggestions">
+                  <button type="button" data-question="¿Cuánto ingresé este mes?">Ingresos del mes</button>
+                  <button type="button" data-question="¿Qué productos están por agotarse?">Stock próximo a agotarse</button>
+                  <button type="button" data-question="¿Cuál fue el servicio más solicitado?">Servicio más solicitado</button>
+                </div>
+                <form class="assistant-form" id="assistantForm">
+                  <input id="assistantInput" type="text" placeholder="Ej: ¿Qué productos debo reponer?" autocomplete="off" />
+                  <button class="primary-btn" type="submit">Preguntar</button>
+                </form>
+              </div>
+            </article>
+          </div>
+
+          <p class="ai-note">Los datos y respuestas mostrados son demostrativos. En el sistema real, la IA trabajaría sobre la información registrada por Gaby Beauty Artis.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Nueva cita</p>
+          <h3>Registrar cita</h3>
+        </div>
+        <button class="close-btn" id="closeModal">×</button>
+      </div>
+      <form id="appointmentForm">
+        <label>Clienta<input required placeholder="Nombre de la clienta" /></label>
+        <div class="form-grid">
+          <label>Fecha<input required type="date" value="2026-08-25" /></label>
+          <label>Hora<input required type="time" value="10:00" /></label>
+        </div>
+        <label>Servicio<select><option>Manicure</option><option>Limpieza facial</option><option>Pedicure spa</option><option>Diseño de cejas</option></select></label>
+        <label>Observaciones<textarea placeholder="Notas opcionales..."></textarea></label>
+        <div class="modal-actions">
+          <button type="button" class="ghost-btn" id="cancelModal">Cancelar</button>
+          <button type="submit" class="primary-btn">Guardar cita</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Cita registrada correctamente</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
